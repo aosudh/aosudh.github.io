@@ -5,7 +5,7 @@ description: "把满血 RTX PRO 6000 Server 与中国特供 RTX 6000D 对称实�
 image: "/posts/rtx-6000d-vs-pro-6000/fig1_limiter_signature.png"
 category: "GPU / 算力"
 tags: ["RTX", "NVIDIA", "实测"]
-pinned: true
+pinned: false
 draft: false
 ---
 
