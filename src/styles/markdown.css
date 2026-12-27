@@ -406,3 +406,184 @@
 :root:not(.dark) .custom-md spoiler {
   --_spoiler-mask: color-mix(in oklch, var(--primary) 55%, white 45%);
 }
+
+/* --- 交互式拓扑图集（HTML 同款轮播 + 胶囊切换 + 一键平铺网格） --- */
+.custom-md .car-global-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0.6rem 0 1rem;
+}
+
+.custom-md .carousel-box {
+  border: 1px solid color-mix(in oklch, var(--primary) 38%, var(--line-divider));
+  background: color-mix(in oklch, var(--card-bg) 92%, var(--primary) 8%);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 18px 0 24px;
+}
+
+.custom-md .car-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.custom-md .car-title {
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--primary);
+}
+
+.custom-md .car-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.custom-md .car-btn {
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  border-radius: 7px;
+  border: 1px solid var(--line-divider);
+  background: var(--card-bg);
+  color: inherit;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.custom-md .car-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.custom-md .car-btn-accent {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.custom-md .car-btn-accent:hover {
+  opacity: 0.92;
+  color: #ffffff;
+}
+
+.custom-md .car-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--line-divider);
+  scrollbar-width: thin;
+}
+
+.custom-md .car-tab {
+  padding: 3px 10px;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  border-radius: 999px;
+  border: 1px solid var(--line-divider);
+  background: var(--card-bg);
+  color: inherit;
+  opacity: 0.82;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.custom-md .car-tab:hover {
+  opacity: 1;
+  border-color: var(--primary);
+}
+
+.custom-md .car-tab.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+  opacity: 1;
+  font-weight: 600;
+}
+
+.custom-md .car-slide {
+  display: none;
+}
+
+.custom-md .car-slide.active {
+  display: block;
+}
+
+.custom-md .carousel-box.grid-expanded .car-tabs {
+  display: none;
+}
+
+.custom-md .carousel-box.grid-expanded .car-stage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: 12px;
+}
+
+.custom-md .carousel-box.grid-expanded .car-slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--card-bg);
+  border: 1px solid var(--line-divider);
+  border-radius: 9px;
+  padding: 10px;
+}
+
+.custom-md .car-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.custom-md .car-badge {
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.72rem;
+  padding: 1.5px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.custom-md .car-caption {
+  font-weight: 600;
+}
+
+.custom-md .car-fname {
+  font-size: 0.72rem;
+  opacity: 0.72;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(128, 128, 128, 0.12);
+}
+
+.custom-md .car-img-wrap {
+  background: #ffffff;
+  border: 1px solid var(--line-divider);
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.custom-md .car-img-wrap img {
+  display: block;
+  margin: 0 auto !important;
+  max-height: 640px;
+  width: auto;
+  max-width: 100%;
+  border-radius: 4px;
+  cursor: zoom-in;
+}

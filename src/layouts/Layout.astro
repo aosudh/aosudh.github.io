@@ -386,6 +386,74 @@ const bannerOffset =
 					}
 				}
 
+				function switchTopoSlide(box, nextIdx) {
+					if (!box) return;
+					var slides = box.querySelectorAll('.car-slide');
+					var tabs = box.querySelectorAll('.car-tab');
+					var n = slides.length;
+					if (!n) return;
+					var idx = ((nextIdx % n) + n) % n;
+					box.setAttribute('data-cur', String(idx));
+					if (box.classList.contains('grid-expanded')) {
+						box.classList.remove('grid-expanded');
+						var gBtn = box.querySelector('[data-car-grid]');
+						if (gBtn) gBtn.textContent = '平铺展开全部 (' + n + ')';
+					}
+					slides.forEach(function (s, i) {
+						s.classList.toggle('active', i === idx);
+					});
+					tabs.forEach(function (t, i) {
+						var active = i === idx;
+						t.classList.toggle('active', active);
+						if (active && typeof t.scrollIntoView === 'function') {
+							t.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+						}
+					});
+				}
+
+				function setTopoCarouselGrid(box, expand) {
+					if (!box) return;
+					var n = box.querySelectorAll('.car-slide').length;
+					var next = typeof expand === 'boolean' ? expand : !box.classList.contains('grid-expanded');
+					box.classList.toggle('grid-expanded', next);
+					var gBtn = box.querySelector('[data-car-grid]');
+					if (gBtn) {
+						gBtn.textContent = next ? '收起为单张轮播' : ('平铺展开全部 (' + n + ')');
+					}
+				}
+
+				document.addEventListener('click', function (e) {
+					var tabBtn = e.target.closest('[data-car-tab]');
+					if (tabBtn) {
+						var box1 = tabBtn.closest('.carousel-box');
+						switchTopoSlide(box1, parseInt(tabBtn.getAttribute('data-car-tab') || '0', 10));
+						return;
+					}
+					var stepBtn = e.target.closest('[data-car-step]');
+					if (stepBtn) {
+						var box2 = stepBtn.closest('.carousel-box');
+						if (box2) {
+							var cur = parseInt(box2.getAttribute('data-cur') || '0', 10);
+							var step = parseInt(stepBtn.getAttribute('data-car-step') || '1', 10);
+							switchTopoSlide(box2, cur + step);
+						}
+						return;
+					}
+					var gridBtn = e.target.closest('[data-car-grid]');
+					if (gridBtn) {
+						var box3 = gridBtn.closest('.carousel-box');
+						setTopoCarouselGrid(box3);
+						return;
+					}
+					var allBtn = e.target.closest('[data-car-all]');
+					if (allBtn) {
+						var expandAll = allBtn.getAttribute('data-car-all') === 'expand';
+						document.querySelectorAll('.custom-md .carousel-box').forEach(function (b) {
+							setTopoCarouselGrid(b, expandAll);
+						});
+					}
+				});
+
 				function setupArticleEnhancements() {
 					setupLegacyFolds();
 					setupWideTables();
