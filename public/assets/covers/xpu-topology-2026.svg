@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img" aria-label="中外 GPU / XPU / TPU / AI ASIC 物理互连拓扑与超节点组网深度横评封面图">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#09101d"/>
+      <stop offset="100%" stop-color="#112238"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#38bdf8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="300" fill="url(#bg)"/>
+  <rect width="480" height="300" fill="url(#grid)"/>
+  <circle cx="390" cy="88" r="136" fill="#2563eb" opacity="0.13"/>
+  <circle cx="106" cy="242" r="112" fill="#10b981" opacity="0.09"/>
+
+  <!-- Top badges -->
+  <rect x="28" y="20" width="196" height="26" rx="6" fill="#0ea5e9" fill-opacity="0.16" stroke="#38bdf8" stroke-opacity="0.5"/>
+  <text x="40" y="38" fill="#bae6fd" font-family="Consolas,monospace" font-size="11.5" font-weight="700">31 ECOSYSTEMS · 206 DIAGRAMS</text>
+  <text x="452" y="38" text-anchor="end" fill="#94a3b8" font-family="Consolas,monospace" font-size="11">SCALE-UP × SCALE-OUT</text>
+
+  <!-- Left KPI tiles (2x2) -->
+  <rect x="28" y="60" width="118" height="58" rx="9" fill="#0f1b2e" stroke="#38bdf8" stroke-opacity="0.7"/>
+  <text x="40" y="79" fill="#7dd3fc" font-family="Consolas,monospace" font-size="10.2">INTRA-NODE 8/16</text>
+  <text x="40" y="104" fill="#f8fafc" font-family="Consolas,monospace" font-size="18.5" font-weight="700">6 PARADIGMS</text>
+
+  <rect x="154" y="60" width="118" height="58" rx="9" fill="#0f1b2e" stroke="#10b981" stroke-opacity="0.7"/>
+  <text x="166" y="79" fill="#6ee7b7" font-family="Consolas,monospace" font-size="10.2">SUPERNODE RACK</text>
+  <text x="166" y="104" fill="#34d399" font-family="Consolas,monospace" font-size="18.5" font-weight="700">260T-1.5P/s</text>
+
+  <rect x="28" y="128" width="118" height="58" rx="9" fill="#0f1b2e" stroke="#f59e0b" stroke-opacity="0.72"/>
+  <text x="40" y="147" fill="#fcd34d" font-family="Consolas,monospace" font-size="10.2">METAX C600-UL</text>
+  <text x="40" y="172" fill="#fbbf24" font-family="Consolas,monospace" font-size="16.5" font-weight="700">5-PLANE Gen6</text>
+
+  <rect x="154" y="128" width="118" height="58" rx="9" fill="#0f1b2e" stroke="#a855f7" stroke-opacity="0.68"/>
+  <text x="166" y="147" fill="#d8b4fe" font-family="Consolas,monospace" font-size="10.2">OPTICAL / OEX</text>
+  <text x="166" y="172" fill="#e9d5ff" font-family="Consolas,monospace" font-size="16.5" font-weight="700">90° · NPO · OCS</text>
+
+  <!-- Right stylized 2-Tier Clos / SuperNode schematic -->
+  <rect x="284" y="60" width="168" height="126" rx="10" fill="#0c1728" stroke="#1e3a5f" stroke-width="1.3"/>
+  <text x="296" y="77" fill="#94a3b8" font-family="Consolas,monospace" font-size="9.6" font-weight="700">CLOS / ORTHOGONAL FABRIC</text>
+
+  <!-- Top L2 Spine Switch nodes -->
+  <rect x="298" y="86" width="28" height="18" rx="3.5" fill="#1e293b" stroke="#fbbf24" stroke-width="1.2"/>
+  <rect x="334" y="86" width="28" height="18" rx="3.5" fill="#1e293b" stroke="#fbbf24" stroke-width="1.2"/>
+  <rect x="370" y="86" width="28" height="18" rx="3.5" fill="#1e293b" stroke="#fbbf24" stroke-width="1.2"/>
+  <rect x="406" y="86" width="28" height="18" rx="3.5" fill="#1e293b" stroke="#fbbf24" stroke-width="1.2"/>
+
+  <!-- Crossbar Clos links -->
+  <g stroke="#38bdf8" stroke-opacity="0.52" stroke-width="1.05">
+    <line x1="312" y1="104" x2="312" y2="150"/>
+    <line x1="312" y1="104" x2="348" y2="150"/>
+    <line x1="312" y1="104" x2="384" y2="150"/>
+    <line x1="312" y1="104" x2="420" y2="150"/>
+    <line x1="348" y1="104" x2="312" y2="150"/>
+    <line x1="348" y1="104" x2="348" y2="150"/>
+    <line x1="348" y1="104" x2="384" y2="150"/>
+    <line x1="348" y1="104" x2="420" y2="150"/>
+  </g>
+  <g stroke="#a855f7" stroke-opacity="0.52" stroke-width="1.05">
+    <line x1="384" y1="104" x2="312" y2="150"/>
+    <line x1="384" y1="104" x2="348" y2="150"/>
+    <line x1="384" y1="104" x2="384" y2="150"/>
+    <line x1="384" y1="104" x2="420" y2="150"/>
+    <line x1="420" y1="104" x2="312" y2="150"/>
+    <line x1="420" y1="104" x2="348" y2="150"/>
+    <line x1="420" y1="104" x2="384" y2="150"/>
+    <line x1="420" y1="104" x2="420" y2="150"/>
+  </g>
+
+  <!-- Bottom XPU Compute trays -->
+  <rect x="298" y="150" width="28" height="22" rx="3.5" fill="#0f2942" stroke="#38bdf8" stroke-width="1.3"/>
+  <rect x="334" y="150" width="28" height="22" rx="3.5" fill="#0f2942" stroke="#38bdf8" stroke-width="1.3"/>
+  <rect x="370" y="150" width="28" height="22" rx="3.5" fill="#0f2942" stroke="#10b981" stroke-width="1.3"/>
+  <rect x="406" y="150" width="28" height="22" rx="3.5" fill="#0f2942" stroke="#10b981" stroke-width="1.3"/>
+  <text x="312" y="164" text-anchor="middle" fill="#bae6fd" font-family="Consolas,monospace" font-size="8.5" font-weight="700">XPU</text>
+  <text x="348" y="164" text-anchor="middle" fill="#bae6fd" font-family="Consolas,monospace" font-size="8.5" font-weight="700">XPU</text>
+  <text x="384" y="164" text-anchor="middle" fill="#a7f3d0" font-family="Consolas,monospace" font-size="8.5" font-weight="700">TPU</text>
+  <text x="420" y="164" text-anchor="middle" fill="#a7f3d0" font-family="Consolas,monospace" font-size="8.5" font-weight="700">OAM</text>
+
+  <!-- Bottom title -->
+  <text x="28" y="236" fill="#f8fafc" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="20.5" font-weight="700">中外 GPU / XPU / 超节点物理拓扑横评</text>
+  <text x="28" y="268" fill="#94a3b8" font-family="Consolas,monospace" font-size="12">8/16卡机内六范式 · 百卡/万卡超节点 · 沐曦C600-UL五平面全交换</text>
+</svg>
