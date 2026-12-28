@@ -454,9 +454,125 @@ const bannerOffset =
 					}
 				});
 
+				var vcLastUrl = '';
+				var vcInflight = false;
+
+				function formatCount(n) {
+					var v = Number(n || 0);
+					return Number.isFinite(v) ? v.toLocaleString() : '0';
+				}
+
+				function renderVercountDOM(data) {
+					if (!data) return;
+					var pagePv = Number(data.page_pv || 0);
+					var sitePv = Number(data.site_pv || 0);
+					var siteUv = Number(data.site_uv || 0);
+
+					// 1. 文章页顶部阅读次数 (PostMeta.astro)
+					document.querySelectorAll('.umami-page-views').forEach(function (el) {
+						if (pagePv > 0) {
+							el.classList.remove('hidden');
+							var txt = el.querySelector('.page-views-display');
+							if (txt) txt.textContent = '浏览量 ' + formatCount(pagePv);
+						}
+					});
+
+					// 2. 左侧名片全站总浏览与访客 (Profile.astro)
+					document.querySelectorAll('.umami-stats-container').forEach(function (el) {
+						if (sitePv > 0 || siteUv > 0) {
+							el.classList.remove('hidden');
+							var txt = el.querySelector('.site-stats-display');
+							if (txt) {
+								txt.textContent = '浏览量 ' + formatCount(sitePv) + ' · 访客 ' + formatCount(siteUv);
+							}
+						}
+					});
+
+					// 3. 右侧站点统计卡片 (SiteStats.astro)
+					if (sitePv > 0) {
+						document.querySelectorAll('[data-stat-id="site-pv"]').forEach(function (el) {
+							el.textContent = formatCount(sitePv);
+						});
+					}
+					if (siteUv > 0) {
+						document.querySelectorAll('[data-stat-id="site-uv"]').forEach(function (el) {
+							el.textContent = formatCount(siteUv);
+						});
+					}
+				}
+
+				function trackVercountPageView() {
+					var host = window.location.hostname || '';
+					if (!host || host === 'localhost' || host === '127.0.0.1') {
+						return;
+					}
+					var path = window.location.pathname || '/';
+					if (!path.endsWith('/') && !/\.[a-z0-9]+$/i.test(path)) {
+						path += '/';
+					}
+					var canonicalUrl = window.location.origin + path;
+
+					// 如果同一路径已经请求过，仅刷新刚被 Swup 替换的新 DOM 节点
+					if (canonicalUrl === vcLastUrl) {
+						try {
+							var cachedSame = JSON.parse(sessionStorage.getItem('vc_last_data') || 'null');
+							if (cachedSame) renderVercountDOM(cachedSame);
+						} catch (e) {}
+						return;
+					}
+					if (vcInflight) return;
+					vcInflight = true;
+					vcLastUrl = canonicalUrl;
+
+					var uvCookie = 'vercount_uv_' + host.replace(/[^a-zA-Z0-9_-]/g, '_');
+					var hasUv = document.cookie.split('; ').some(function (c) {
+						return c === uvCookie + '=1';
+					});
+					var isNewUv = !hasUv;
+					if (isNewUv) {
+						document.cookie = uvCookie + '=1; path=/; max-age=31536000; samesite=lax';
+					}
+
+					var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+					var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : null;
+
+					fetch('https://events.vercount.one/api/v2/log', {
+						method: 'POST',
+						headers: { 'Content-Type': 'application/json' },
+						body: JSON.stringify({ url: canonicalUrl, isNewUv: isNewUv }),
+						signal: ctrl ? ctrl.signal : undefined,
+					})
+						.then(function (r) {
+							if (timer) clearTimeout(timer);
+							if (!r.ok) throw new Error('HTTP ' + r.status);
+							return r.json();
+						})
+						.then(function (res) {
+							var payload = (res && res.data) ? res.data : res;
+							if (payload) {
+								try {
+									sessionStorage.setItem('vc_last_data', JSON.stringify(payload));
+									localStorage.setItem('visitorCountData', JSON.stringify(payload));
+								} catch (e) {}
+								renderVercountDOM(payload);
+							}
+						})
+						.catch(function () {
+							if (timer) clearTimeout(timer);
+							try {
+								var fallback = JSON.parse(localStorage.getItem('visitorCountData') || 'null');
+								if (fallback) renderVercountDOM(fallback);
+							} catch (e) {}
+						})
+						.finally(function () {
+							vcInflight = false;
+						});
+				}
+
 				function setupArticleEnhancements() {
 					setupLegacyFolds();
 					setupWideTables();
+					trackVercountPageView();
 				}
 
 				document.addEventListener('keydown', function (e) {

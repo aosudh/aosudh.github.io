@@ -568,8 +568,9 @@ table.topo-table.cols-5 td:nth-child(5) { min-width: 360px; }
   <aside class="sidebar">
     <div class="brand-title">XPU 物理拓扑与组网横评</div>
     <div class="brand-sub">2026 全量高清无损版 · 206 张 2.7K 拓扑图</div>
-    <div style="margin: 10px 4px 12px;">
+    <div style="margin: 10px 4px 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
       <a class="btn-back-blog" href="/posts/xpu-interconnect-topology-2026/">← 返回博客正文</a>
+      <span id="vcBadgeSide" style="display:none; font-size:11.5px; color:#93c5fd; background:#1e293b; border:1px solid #334155; padding:4px 9px; border-radius:999px; font-weight:600;"></span>
     </div>
     <div class="nav-group-title">报告章节目录</div>
     <div class="toc-list" id="tocContainer"></div>
@@ -584,7 +585,10 @@ table.topo-table.cols-5 td:nth-child(5) { min-width: 360px; }
         <button type="button" class="btn-sm" onclick="toggleAllCarousels(true)">平铺展开全部图集</button>
         <button type="button" class="btn-sm" onclick="toggleAllCarousels(false)">收起为单张轮播</button>
       </div>
-      <div class="review-tip" id="filterStat">点击任意拓扑图可滚轮无级放大 (1x–6x) 与拖拽 · 右上角支持一键复制定位</div>
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <span id="vcBadgeTop" style="display:none; font-size:12px; font-weight:600; color:#1e40af; background:#eff6ff; border:1px solid #bfdbfe; padding:3px 10px; border-radius:999px;"></span>
+        <div class="review-tip" id="filterStat">点击任意拓扑图可滚轮无级放大 (1x–6x) 与拖拽 · 右上角支持一键复制定位</div>
+      </div>
     </div>
     <article class="doc-card" id="docContent"><h1 id="gpu-xpu-google-tpu-ai-asic">中外 GPU / XPU / Google TPU / AI ASIC 物理互连拓扑与集群组网深度横评报告</h1>
 <div class="gh-alert alert-note"><div class="gh-alert-title">说明 (NOTE)</div><div class="gh-alert-body"><p><strong>报告基线与覆盖范围</strong>：数据更新至 <code>2026-12-27</code>，系统梳理中外 <strong>31 组主流算力芯片厂商与开放超节点生态</strong>（涵盖 8/16 卡基础计算节点、32 卡至万卡级 Scale-Up 超节点及十万卡级 Scale-Out 集群网络，并在第四章专题拆解沐曦曦云 <code>C600 / C600-UL</code> 双裸片家族从节点三态到单柜 64 卡五平面全交换超节点的完整拓扑演进），全文内嵌 <strong>206 张 <code>220 DPI</code> 无损高清硬件物理拓扑图</strong>，顶栏统一核准标注 <strong>交换芯片容量、单卡总带宽与单链路速率</strong>。</p></div></div>
@@ -1257,6 +1261,38 @@ document.addEventListener("DOMContentLoaded", () => {
     else if (e.key === "-") zoomLb(1 / 1.2);
     else if (e.key === "0") resetLb();
   });
+
+  (function trackStandalonePv() {
+    var host = window.location.hostname || "";
+    if (!host || host === "localhost" || host === "127.0.0.1") return;
+    var url = window.location.origin + window.location.pathname;
+    var uvCookie = "vercount_uv_" + host.replace(/[^a-zA-Z0-9_-]/g, "_");
+    var hasUv = document.cookie.split("; ").some(function (c) { return c === uvCookie + "=1"; });
+    var isNewUv = !hasUv;
+    if (isNewUv) document.cookie = uvCookie + "=1; path=/; max-age=31536000; samesite=lax";
+    fetch("https://events.vercount.one/api/v2/log", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ url: url, isNewUv: isNewUv })
+    }).then(function (r) { return r.ok ? r.json() : null; }).then(function (res) {
+      var d = (res && res.data) ? res.data : res;
+      if (!d) return;
+      var pv = Number(d.page_pv || 0);
+      var spv = Number(d.site_pv || 0);
+      if (pv > 0) {
+        var topEl = document.getElementById("vcBadgeTop");
+        var sideEl = document.getElementById("vcBadgeSide");
+        if (topEl) {
+          topEl.textContent = "浏览量 " + pv.toLocaleString() + (spv > 0 ? " · 全站 " + spv.toLocaleString() : "");
+          topEl.style.display = "inline-block";
+        }
+        if (sideEl) {
+          sideEl.textContent = "本页浏览 " + pv.toLocaleString();
+          sideEl.style.display = "inline-block";
+        }
+      }
+    }).catch(function () {});
+  })();
 });
 </script>
 </body>
